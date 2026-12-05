@@ -4,7 +4,7 @@
 
 Strážce groups repeated claims, flags comments for human review, highlights unusual activity, and helps staff assemble evidence or prepare a sourced response. It also includes a separate Act 106 workspace for tracking information requests and reviewing reply drafts.
 
-[Open the interactive Strážce demo](https://mayorshield-live-demo.vercel.app/)
+[Open the interactive Strážce demo](https://strazce-live-demo.vercel.app/app/)
 
 ## What is included
 
