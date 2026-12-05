@@ -6,6 +6,8 @@ Strážce groups repeated claims, flags comments for human review, highlights un
 
 [Open the interactive Strážce demo](https://strazce-live-demo.vercel.app/app/)
 
+[![The Strážce review queue with fictional flagged comments](docs/demo-preview.png)](https://strazce-live-demo.vercel.app/app/)
+
 ## What is included
 
 | Area | Workflows |
