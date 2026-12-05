@@ -1,0 +1,9 @@
+
+/* MayorDesk look (Team Ypsilon palette) */
+:root{
+  --page:#ede6d8; --surface:#faf6ee; --surface-2:#f3ede1; --ink:#2e2a24; --ink-2:#4a4339; --muted:#665c4d;
+  --grid:#dcd2c0; --axis:#b8ad98; --border:#dcd2c0;
+  --c1:#33507f; --c1i:#fff; --c3:#3b5622; --s0:#33507f; --s1:#b8c2d4;
+  --red:#a03826; --red-bg:#f5e3da; --orange:#7a4b00; --orange-bg:#f5e7c4; --yellow:#7a4b00; --yellow-bg:#f5e7c4;
+  --blue:#33507f; --blue-bg:#e9e6e2; --ok:#3b5622; --ok-bg:#e6ecd6;
+}

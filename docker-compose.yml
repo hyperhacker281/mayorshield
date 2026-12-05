@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${CIVSHIELD_BIND_ADDRESS:-127.0.0.1}:${CIVSHIELD_PORT:-8100}:8100"
+    environment:
+      CIVSHIELD_DATABASE_URL: postgresql+psycopg2://civshield:${DB_PASSWORD:?Set DB_PASSWORD}@db:5432/civshield
+      CIVSHIELD_SECRET_KEY: ${CIVSHIELD_SECRET_KEY:?Set CIVSHIELD_SECRET_KEY}
+      CIVSHIELD_ADMIN_EMAIL: ${CIVSHIELD_ADMIN_EMAIL:?Set CIVSHIELD_ADMIN_EMAIL}
+      CIVSHIELD_ADMIN_PASSWORD: ${CIVSHIELD_ADMIN_PASSWORD:?Set CIVSHIELD_ADMIN_PASSWORD}
+      CIVSHIELD_PUBLIC_URL: ${CIVSHIELD_PUBLIC_URL:-http://127.0.0.1:8100}
+      CIVSHIELD_ANALYZER: ${CIVSHIELD_ANALYZER:-rules}
+      CIVSHIELD_MOCK_FEED: /app/data/synthetic/demo_feed.json
+      CIVSHIELD_DEMO_TOOLS: ${CIVSHIELD_DEMO_TOOLS:-0}
+      CIVSHIELD_DEMO_PASSWORD: ${CIVSHIELD_DEMO_PASSWORD:-}
+      CIVSHIELD_FACEBOOK_SEND_ENABLED: "false"
+      CIVSHIELD_MAIL_SEND_ENABLED: "false"
+      CIVSHIELD_MEDIA_DIR: /app/media
+      CIVSHIELD_EVIDENCE_DIR: /app/media/evidence
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: civshield
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      POSTGRES_DB: civshield
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civshield -d civshield"]
+      interval: 5s
+      retries: 20
+    volumes:
+      - database:/var/lib/postgresql/data
+volumes:
+  database:
+  media:

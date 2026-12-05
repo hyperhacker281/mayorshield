@@ -1,0 +1,19 @@
+{
+  "municipality": {"name": "Fictional town of Sluneční Lhota", "region": "Fictional district"},
+  "sources": [
+    {"external_id":"demo-parks","name":"Sluneční Lhota · town page","kind":"page","url":"https://facebook.example/demo-parks","is_official":true}
+  ],
+  "authors": [
+    {"external_id":"demo-office","display_name":"Demo municipal office","is_official":true},
+    {"external_id":"demo-resident-a","display_name":"Demo resident A"},
+    {"external_id":"demo-resident-b","display_name":"Demo resident B"}
+  ],
+  "items": [
+    {"id":"demo-post","source":"demo-parks","author":"demo-office","kind":"post","text":"Hřiště v Severním parku je dočasně uzavřené kvůli opravě. Otevře se v pondělí.","offset_min":-75},
+    {"id":"demo-comment-1","source":"demo-parks","author":"demo-resident-a","kind":"comment","parent":"demo-post","text":"Opravdu bude hřiště zavřené celý měsíc?","offset_min":-60},
+    {"id":"demo-comment-2","source":"demo-parks","author":"demo-resident-b","kind":"comment","parent":"demo-post","text":"Nesouhlasím s načasováním opravy. Obec měla termín oznámit dříve.","offset_min":-35}
+  ],
+  "kb": [
+    {"title":"Fictional parks works schedule","text":"Severní park: drobná oprava hřiště. Hřiště se znovu otevře v pondělí. Rozpočet opravy je 48 000 Kč.","visibility":"public","doc_type":"notice"}
+  ]
+}
