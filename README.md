@@ -6,7 +6,7 @@ A mayor of a Czech municipality is mentioned every day in groups and pages they 
 
 Strážce pulls those threads into one place. It watches the pages and groups the office already follows, marks the items that deserve a second look, and puts them in a queue. **A person confirms, dismisses or escalates every mark.** The software never blocks, reports, publishes or contacts anyone on its own.
 
-[Try the live demo](https://mayorshield-demo-git-demo-hypers-projects-e55131ba.vercel.app) · [How the demo works](#how-the-demo-works) · [Feature tour](#feature-tour) · [Run it locally](#run-the-demo-locally) · [Privacy](#privacy-and-limits)
+[Try the live demo](https://strazce.manan-shah.tech) · [How the demo works](#how-the-demo-works) · [Feature tour](#feature-tour) · [Run it locally](#run-the-demo-locally) · [Privacy](#privacy-and-limits)
 
 ![Strážce demo: the review queue of the invented town Smyšlenkov, a threat flagged with the sentence highlighted and Approve, Dismiss and Category controls](docs/demo-preview.png)
 
@@ -136,7 +136,7 @@ sh tests/run.sh
 Point the same suite at a deployment instead of the working copy:
 
 ```bash
-DEMO_URL=https://mayorshield-demo-git-demo-hypers-projects-e55131ba.vercel.app sh tests/run.sh
+DEMO_URL=https://strazce.manan-shah.tech sh tests/run.sh
 ```
 
 The image ships Chromium; the script installs the matching `@playwright/test` into a throwaway directory inside the container and writes screenshots to `test-results/`.
