@@ -1,0 +1,15 @@
+Police notice (§ 158) — synthetic template
+Example Municipality · demonstration only
+
+This is a UI-only example, not a completed submission or legal advice.
+A person must review the available records, applicable law, jurisdiction and facts before deciding how to proceed.
+
+Selected sample records:
+1. DEMO-14 — synthetic record
+2. DEMO-6 — synthetic record
+3. DEMO-5 — synthetic record
+
+Generated SHA-256 fingerprint: 2266e16a8186cebe38d0cf30b4517cabc08d69fcbc305a538e5fb3940696682f
+Every example item is derived from the local synthetic record identifiers.
+
+Reviewer signature: ................................

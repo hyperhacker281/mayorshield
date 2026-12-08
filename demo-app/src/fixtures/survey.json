@@ -1,0 +1,43 @@
+{
+ "n": 4,
+ "source": "Entirely synthetic survey illustration — no respondents, hackathon submissions or organizer data.",
+ "questions": [
+  {
+   "label": "How useful is human review before publishing an action?",
+   "total": 4,
+   "answers": [
+    {
+     "answer": "Essential",
+     "count": 3,
+     "pct": 75
+    },
+    {
+     "answer": "Useful",
+     "count": 1,
+     "pct": 25
+    }
+   ]
+  },
+  {
+   "label": "Which sample warning matters most?",
+   "total": 4,
+   "answers": [
+    {
+     "answer": "Repeated narratives",
+     "count": 2,
+     "pct": 50
+    },
+    {
+     "answer": "Unusual comment velocity",
+     "count": 1,
+     "pct": 25
+    },
+    {
+     "answer": "Potentially unlawful material",
+     "count": 1,
+     "pct": 25
+    }
+   ]
+  }
+ ]
+}

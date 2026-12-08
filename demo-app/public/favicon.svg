@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MayorShield">
+  <rect width="64" height="64" rx="14" fill="#0b7a6e"/>
+  <path d="M32 10l17 7v12c0 11-7 19-17 25-10-6-17-14-17-25V17z" fill="#ffffff" opacity=".16"/>
+  <path d="M32 15l13 5.4v8.9c0 8.6-5.4 15.2-13 20.2-7.6-5-13-11.6-13-20.2v-8.9z" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M25 32.5l5 5 10-10" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

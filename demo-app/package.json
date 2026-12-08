@@ -1,0 +1,28 @@
+{
+  "name": "mayorshield-strazce-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Synthetic browser demonstration of the Strazce portion of MayorShield.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/demo.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "playwright": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

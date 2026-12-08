@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example town · verified facts</title>
+    <style>
+      :root { color-scheme: light; --ink: #16333b; --mute: #4a6570; --line: #d7e3e4; }
+      * { box-sizing: border-box; }
+      body { max-width: 840px; margin: 0 auto; padding: 28px 18px 40px; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f7f8; color: var(--ink); }
+      header { margin-bottom: 18px; }
+      h1 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -0.02em; margin: 0 0 6px; }
+      .kicker { color: #0b7a6e; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; margin-bottom: 10px; }
+      .notice { padding: 12px 14px; background: #fff6d5; border: 1px solid #efdc9a; border-radius: 10px; color: #654916; font-size: 13.5px; }
+      input { font: inherit; width: 100%; padding: 12px 14px; border: 1px solid #9cb0b7; border-radius: 10px; margin: 16px 0 6px; background: #fff; }
+      input:focus-visible { outline: 3px solid #439ad1; outline-offset: 2px; }
+      .count { color: var(--mute); font-size: 12.5px; margin: 0 0 12px; }
+      article { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 12px 0; border-left: 4px solid #0b7a6e; box-shadow: 0 2px 10px #16333b0a; }
+      article h2 { font-size: 18px; margin: 0 0 6px; }
+      article p { margin: 0 0 8px; color: #2c4b53; }
+      small { color: var(--mute); }
+      .empty { color: var(--mute); padding: 18px 0; }
+      footer { color: var(--mute); font-size: 12px; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="kicker">PUBLIC WIDGET · DEMONSTRATION</div>
+      <h1>Facts on the record · Example town</h1>
+      <p class="notice">Synthetic fact-check illustration. These are not real municipal announcements or external sources.</p>
+    </header>
+    <input id="q" placeholder="Filter sample facts" aria-label="Filter sample facts" autocomplete="off" />
+    <p class="count" id="count" aria-live="polite"></p>
+    <main id="facts">
+      <article>
+        <h2>Example pedestrian-trail consultation</h2>
+        <p>Sample town publishes the draft route for public comment in February 2026.</p>
+        <small>Synthetic town bulletin · valid from 2026-02-01</small>
+      </article>
+      <article>
+        <h2>Facts about the sample streetlight repair</h2>
+        <p>An invented work order is marked complete to show the difference between fact and rumor.</p>
+        <small>Synthetic work order · valid from 2026-01-26</small>
+      </article>
+      <article>
+        <h2>How to identify the official sample account</h2>
+        <p>This demo presents an invented notice format; it is not an official municipal account.</p>
+        <small>Demo operator documentation · valid from 2026-01-10</small>
+      </article>
+    </main>
+    <p class="empty" id="empty" hidden>No sample fact matches that filter.</p>
+    <footer>Every entry is fictional and served from this page. The production widget is rendered by the Strazce API from a reviewed fact register.</footer>
+    <script>
+      const input = document.getElementById("q");
+      const articles = [...document.querySelectorAll("article")];
+      const count = document.getElementById("count");
+      const empty = document.getElementById("empty");
+      function update() {
+        const term = input.value.trim().toLowerCase();
+        let shown = 0;
+        for (const article of articles) {
+          const match = !term || article.textContent.toLowerCase().includes(term);
+          article.hidden = !match;
+          if (match) shown++;
+        }
+        count.textContent = shown + " of " + articles.length + " sample facts";
+        empty.hidden = shown > 0;
+      }
+      input.addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>
