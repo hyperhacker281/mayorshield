@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A small outdoor concert at night, seen from the crowd">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1d2a44"/>
+    </linearGradient>
+    <linearGradient id="beam1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd4ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#night)"/>
+  <g fill="#fff" opacity=".5">
+    <circle cx="120" cy="70" r="2"/><circle cx="260" cy="40" r="1.6"/><circle cx="420" cy="88" r="2"/>
+    <circle cx="980" cy="60" r="2"/><circle cx="1090" cy="110" r="1.7"/><circle cx="760" cy="36" r="1.5"/>
+  </g>
+  <polygon points="420,120 380,520 620,520" fill="url(#beam1)"/>
+  <polygon points="780,120 700,520 860,520" fill="url(#beam2)"/>
+  <polygon points="600,110 520,520 700,520" fill="url(#beam1)" opacity=".5"/>
+  <ellipse cx="600" cy="300" rx="260" ry="200" fill="url(#glow)"/>
+  <rect x="200" y="430" width="800" height="26" fill="#0a0f19"/>
+  <g fill="#060a12">
+    <rect x="470" y="330" width="60" height="110" rx="26"/>
+    <circle cx="500" cy="312" r="26"/>
+    <rect x="660" y="338" width="52" height="100" rx="24"/>
+    <circle cx="686" cy="322" r="23"/>
+    <rect x="560" y="360" width="70" height="80" rx="8"/>
+  </g>
+  <g stroke="#0a0f19" stroke-width="6">
+    <path d="M590 360v-70M610 360v-60"/>
+  </g>
+  <g fill="#05080f">
+    <path d="M0 675V520c30-16 60 8 90-8s62 14 92-4 62 16 94-2 64 12 96-4 60 16 92-2 62 14 94-4 62 12 94-2 62 14 94-4 62 16 94-2 60 12 92-4 62 14 90-2v160z"/>
+    <path d="M40 560c0-26 12-44 28-44s28 18 28 44zM150 566c0-28 13-46 30-46s30 18 30 46zM272 558c0-26 12-44 28-44s28 18 28 44zM392 568c0-30 14-48 32-48s32 18 32 48zM742 566c0-28 13-46 30-46s30 18 30 46zM866 558c0-26 12-44 28-44s28 18 28 44zM976 566c0-28 13-46 30-46s30 18 30 46zM1082 558c0-26 12-44 28-44s28 18 28 44z"/>
+  </g>
+  <g fill="#ffd76a" opacity=".9">
+    <circle cx="90" cy="470" r="4"/><circle cx="330" cy="492" r="3.4"/><circle cx="905" cy="478" r="4"/>
+    <circle cx="1130" cy="500" r="3.2"/><circle cx="690" cy="512" r="3.6"/>
+  </g>
+  <rect x="1060" y="620" width="118" height="34" rx="17" fill="#fff" opacity=".10"/>
+  <text x="1119" y="643" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" opacity=".7">ukázka</text>
+</svg>

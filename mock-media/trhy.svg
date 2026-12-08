@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Market stalls with striped awnings on a town square">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8d3ea"/><stop offset="1" stop-color="#e8f2f7"/>
+    </linearGradient>
+    <pattern id="redstripe" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#f4f1e8"/><rect width="20" height="40" fill="#b3261e"/>
+    </pattern>
+    <pattern id="bluestripe" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#f4f1e8"/><rect width="20" height="40" fill="#1f5fae"/>
+    </pattern>
+    <pattern id="greenstripe" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#f4f1e8"/><rect width="20" height="40" fill="#12704e"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky2)"/>
+  <g fill="#c8d4da">
+    <rect x="80" y="190" width="300" height="250"/><rect x="420" y="240" width="180" height="200"/>
+    <rect x="880" y="205" width="280" height="235"/>
+  </g>
+  <g fill="#9fb0b9">
+    <rect x="80" y="180" width="300" height="22"/><rect x="880" y="195" width="280" height="22"/>
+    <g>
+      <rect x="120" y="230" width="42" height="52"/><rect x="190" y="230" width="42" height="52"/><rect x="260" y="230" width="42" height="52"/>
+      <rect x="930" y="250" width="46" height="56"/><rect x="1010" y="250" width="46" height="56"/><rect x="1090" y="250" width="46" height="56"/>
+    </g>
+  </g>
+  <path d="M560 240l34-52 34 52z" fill="#8d9aa2"/>
+  <rect x="586" y="180" width="16" height="60" fill="#6f7c84"/>
+  <rect y="440" width="1200" height="235" fill="#cfc6b4"/>
+  <g stroke="#bbb1a0" stroke-width="3">
+    <path d="M0 500h1200M0 570h1200M0 640h1200M200 440v235M520 440v235M840 440v235M1100 440v235"/>
+  </g>
+  <g>
+    <g transform="translate(150 300)">
+      <rect x="0" y="70" width="250" height="14" fill="#8a6b4a"/>
+      <g fill="url(#redstripe)"><path d="M0 70h250l-25-76H25z"/></g>
+      <rect x="20" y="84" width="10" height="120" fill="#7a5f41"/><rect x="220" y="84" width="10" height="120" fill="#7a5f41"/>
+      <g fill="#b3261e"><path d="M0 70q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0v10H0z"/></g>
+      <g fill="#d98a2b"><circle cx="60" cy="62" r="14"/><circle cx="96" cy="58" r="12"/><circle cx="176" cy="62" r="13"/></g>
+      <g fill="#12704e"><circle cx="130" cy="60" r="12"/><circle cx="152" cy="64" r="10"/></g>
+    </g>
+    <g transform="translate(470 320)">
+      <rect x="0" y="70" width="250" height="14" fill="#8a6b4a"/>
+      <g fill="url(#bluestripe)"><path d="M0 70h250l-25-76H25z"/></g>
+      <rect x="20" y="84" width="10" height="110" fill="#7a5f41"/><rect x="220" y="84" width="10" height="110" fill="#7a5f41"/>
+      <g fill="#1f5fae"><path d="M0 70q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0v10H0z"/></g>
+      <g fill="#b3261e"><rect x="60" y="34" width="34" height="34" rx="4"/><rect x="150" y="38" width="30" height="30" rx="4"/></g>
+      <g fill="#f0c674"><rect x="104" y="40" width="30" height="30" rx="4"/></g>
+    </g>
+    <g transform="translate(790 330)">
+      <rect x="0" y="70" width="250" height="14" fill="#8a6b4a"/>
+      <g fill="url(#greenstripe)"><path d="M0 70h250l-25-76H25z"/></g>
+      <rect x="20" y="84" width="10" height="100" fill="#7a5f41"/><rect x="220" y="84" width="10" height="100" fill="#7a5f41"/>
+      <g fill="#12704e"><path d="M0 70q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0q25 24 50 0v10H0z"/></g>
+      <g fill="#d98a2b"><circle cx="80" cy="62" r="15"/><circle cx="112" cy="66" r="11"/></g>
+      <g fill="#8f1d1d"><rect x="170" y="46" width="26" height="26" rx="4"/></g>
+    </g>
+  </g>
+  <g fill="#2f3a4a">
+    <path d="M340 560c0-30 14-50 32-50s32 20 32 50z"/><circle cx="372" cy="494" r="20"/>
+    <path d="M690 580c0-32 15-52 34-52s34 20 34 52z"/><circle cx="724" cy="510" r="21"/>
+    <path d="M1010 566c0-30 14-50 32-50s32 20 32 50z"/><circle cx="1042" cy="500" r="20"/>
+  </g>
+  <rect x="1060" y="620" width="118" height="34" rx="17" fill="#000" opacity=".22"/>
+  <text x="1119" y="643" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" opacity=".85">ukázka</text>
+</svg>

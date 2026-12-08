@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A pile of old tyres dumped on grass beside a fence">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3f2"/><stop offset="1" stop-color="#eef4f8"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9e5c"/><stop offset="1" stop-color="#5d7a41"/>
+    </linearGradient>
+    <radialGradient id="tyre" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#141414"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#air)"/>
+  <rect y="430" width="1200" height="245" fill="url(#grass)"/>
+  <g stroke="#6b8a4e" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M40 470l10-24M90 500l8-22M160 460l12-26M300 520l10-24M420 480l9-24M1000 470l10-24M1090 510l9-22M1150 470l10-26"/>
+  </g>
+  <g fill="#8a6b4a">
+    <rect x="820" y="300" width="18" height="170"/>
+    <rect x="1000" y="300" width="18" height="170"/>
+    <rect x="806" y="330" width="230" height="14"/>
+    <rect x="806" y="392" width="230" height="14"/>
+  </g>
+  <g transform="translate(430 430)">
+    <g fill="url(#tyre)">
+      <ellipse cx="0" cy="0" rx="170" ry="66"/>
+      <ellipse cx="0" cy="-42" rx="170" ry="66"/>
+      <ellipse cx="0" cy="-84" rx="170" ry="66"/>
+      <ellipse cx="0" cy="-126" rx="170" ry="66"/>
+    </g>
+    <g fill="#6b6b6b" opacity=".55">
+      <ellipse cx="0" cy="0" rx="82" ry="26"/>
+      <ellipse cx="0" cy="-42" rx="82" ry="26" fill="#4a4a4a"/>
+      <ellipse cx="0" cy="-84" rx="82" ry="26" fill="#3d3d3d"/>
+      <ellipse cx="0" cy="-126" rx="82" ry="26" fill="#332f2c"/>
+    </g>
+    <g opacity=".35" fill="#fff">
+      <ellipse cx="-70" cy="-140" rx="46" ry="12"/>
+    </g>
+  </g>
+  <g transform="translate(700 520)" fill="url(#tyre)">
+    <ellipse cx="0" cy="0" rx="108" ry="42"/>
+    <ellipse cx="0" cy="-28" rx="108" ry="42"/>
+  </g>
+  <ellipse cx="520" cy="470" rx="270" ry="26" fill="#2f3d22" opacity=".28"/>
+  <rect x="1060" y="620" width="118" height="34" rx="17" fill="#000" opacity=".22"/>
+  <text x="1119" y="643" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" opacity=".85">ukázka</text>
+</svg>

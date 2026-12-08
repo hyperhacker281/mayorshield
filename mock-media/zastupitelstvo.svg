@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A small council chamber with a long table, chairs and microphones">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0ee"/><stop offset="1" stop-color="#dfe2de"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#8f6741"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#room)"/>
+  <rect y="520" width="1200" height="155" fill="#c9c3b4"/>
+  <rect y="512" width="1200" height="10" fill="#b3ac9c"/>
+  <rect x="90" y="120" width="300" height="200" rx="6" fill="#fbfbf9" stroke="#b3ac9c" stroke-width="6"/>
+  <g fill="#c8d4da">
+    <rect x="120" y="150" width="240" height="140" rx="3"/>
+  </g>
+  <g stroke="#9fb0b9" stroke-width="6">
+    <path d="M140 260l60-70 60 70M280 250l50-56 50 56"/>
+  </g>
+  <g>
+    <rect x="470" y="150" width="120" height="170" fill="#1f5fae"/>
+    <rect x="470" y="150" width="60" height="170" fill="#f4f1e8"/>
+    <rect x="470" y="230" width="120" height="30" fill="#b3261e"/>
+  </g>
+  <g>
+    <rect x="620" y="150" width="120" height="170" fill="#f4f1e8"/>
+    <rect x="680" y="150" width="60" height="170" fill="#1f5fae"/>
+    <rect x="620" y="230" width="120" height="30" fill="#b3261e"/>
+  </g>
+  <g fill="#8f6741">
+    <ellipse cx="600" cy="560" rx="460" ry="86"/>
+  </g>
+  <g fill="url(#wood)">
+    <path d="M180 470h840l40 90H140z"/>
+    <rect x="150" y="556" width="900" height="26" rx="6"/>
+  </g>
+  <g fill="#7a5f41">
+    <rect x="140" y="470" width="920" height="14" rx="7"/>
+  </g>
+  <g fill="#3a3a3a">
+    <g transform="translate(320 460)"><rect x="-4" y="-52" width="8" height="52"/><ellipse cx="0" cy="-58" rx="16" ry="10"/></g>
+    <g transform="translate(520 458)"><rect x="-4" y="-50" width="8" height="50"/><ellipse cx="0" cy="-56" rx="16" ry="10"/></g>
+    <g transform="translate(720 458)"><rect x="-4" y="-50" width="8" height="50"/><ellipse cx="0" cy="-56" rx="16" ry="10"/></g>
+    <g transform="translate(900 460)"><rect x="-4" y="-52" width="8" height="52"/><ellipse cx="0" cy="-58" rx="16" ry="10"/></g>
+  </g>
+  <g>
+    <g transform="translate(250 380)">
+      <circle cx="0" cy="-30" r="34" fill="#3b3a37"/><path d="M-58 60c0-42 26-68 58-68s58 26 58 68z" fill="#2f3a4a"/>
+    </g>
+    <g transform="translate(950 380)">
+      <circle cx="0" cy="-30" r="34" fill="#6b5340"/><path d="M-58 60c0-42 26-68 58-68s58 26 58 68z" fill="#5c4632"/>
+    </g>
+    <g transform="translate(420 390)">
+      <circle cx="0" cy="-28" r="30" fill="#3b3a37"/><path d="M-52 54c0-38 24-62 52-62s52 24 52 62z" fill="#1f5fae"/>
+    </g>
+    <g transform="translate(780 390)">
+      <circle cx="0" cy="-28" r="30" fill="#3b3a37"/><path d="M-52 54c0-38 24-62 52-62s52 24 52 62z" fill="#5d5b56"/>
+    </g>
+  </g>
+  <g fill="#fbfbf9" stroke="#b3ac9c" stroke-width="3">
+    <rect x="270" y="524" width="70" height="40" rx="3"/>
+    <rect x="860" y="524" width="70" height="40" rx="3"/>
+  </g>
+  <g fill="#2f3a4a" opacity=".25">
+    <ellipse cx="600" cy="620" rx="480" ry="30"/>
+  </g>
+  <rect x="1060" y="620" width="118" height="34" rx="17" fill="#000" opacity=".22"/>
+  <text x="1119" y="643" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" opacity=".85">ukázka</text>
+</svg>

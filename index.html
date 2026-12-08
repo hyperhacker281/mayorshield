@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strážce starosty · live demo</title>
+<meta name="description" content="Strážce: a mayoral monitoring workspace for a made-up Czech town. Live demo with sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 4v8c0 7-4.6 12-11 14C9.600 27 5 22 5 15V7z' fill='%232a78d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="demo/demo.css">
+<script>
+/* The demo opens in English. The language switch in the header still works and
+   remembers the choice; every Czech translation is still in i18n.js. */
+try { if (!localStorage.getItem('cs_lang')) localStorage.setItem('cs_lang', 'en'); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app"><p class="boot">…</p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip"></div>
+<script src="i18n.js"></script>
+<!-- demo/demo.js answers every /api/ call from JSON in demo/data, before app.js runs -->
+<script src="demo/demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

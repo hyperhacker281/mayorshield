@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Spray-painted writing on a plaster wall">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2ddd1"/><stop offset="1" stop-color="#c9c3b4"/>
+    </linearGradient>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#wall)"/>
+  <g stroke="#b3ac9c" stroke-width="2" opacity=".55">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
+    <path d="M120 0v90M420 90v90M250 180v90M520 270v90M160 360v90M400 450v90M620 540v135"/>
+  </g>
+  <g filter="url(#rough)">
+    <path d="M120 420c40-90 60-30 90-96s70 20 96-44 66 34 88-16" fill="none" stroke="#b3261e" stroke-width="18" stroke-linecap="round"/>
+    <path d="M180 470h300" stroke="#b3261e" stroke-width="14" stroke-linecap="round"/>
+    <text x="150" y="300" font-family="sans-serif" font-size="132" font-weight="800" fill="#1b1b1b" transform="rotate(-6 150 300)">LHÁŘI!</text>
+    <text x="640" y="520" font-family="sans-serif" font-size="96" font-weight="800" fill="#1f5fae" transform="rotate(4 640 520)">KONEC</text>
+    <path d="M900 180c60 40 40 120 110 130s60 90 120 70" fill="none" stroke="#1b1b1b" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <g fill="#b3261e" opacity=".9">
+    <path d="M300 440c4 40-2 70-8 96 14 4 22-2 24-16 4-30 4-58 0-80z"/>
+    <path d="M980 330c4 46 0 78-6 104 14 4 22-2 24-16 4-34 4-64 0-88z"/>
+  </g>
+  <g fill="#000" opacity=".10">
+    <ellipse cx="600" cy="640" rx="520" ry="26"/>
+  </g>
+  <rect x="1060" y="620" width="118" height="34" rx="17" fill="#000" opacity=".22"/>
+  <text x="1119" y="643" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff" opacity=".85">ukázka</text>
+</svg>

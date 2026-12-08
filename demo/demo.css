@@ -1,0 +1,89 @@
+/* Styling for the public demo only — everything here is added by demo/demo.js
+   or by the login screen. The application's own look lives in app.css. */
+
+/* ---- the small label on the sign-in card ---- */
+.demotag{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 14px;padding:6px 12px;border-radius:999px;
+  background:var(--blue-bg);color:var(--blue);
+  font-size:15px;font-weight:650;letter-spacing:.01em;
+  border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);
+}
+.demotag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+
+/* the sign-in card: one obvious thing to do */
+.login .card h1 + .sub{margin-bottom:22px}
+.login .card button.primary.big{
+  min-height:56px;font-size:19px;font-weight:650;margin-top:4px;
+}
+.login .card .field:last-of-type{margin-bottom:16px}
+.login > .small.muted{max-width:44ch;margin-left:auto;margin-right:auto;line-height:1.5}
+
+/* when the app is opened in dark mode, keep the label readable */
+:root[data-theme="dark"] .demotag{background:#14283f;color:#8fbdf2;border-color:rgba(143,189,242,.35)}
+
+/* ---- the demo bar along the bottom of the window ---- */
+/* demo.js measures the bar and sets --demoh, so the app always stops exactly
+   above it, however many lines the note takes. */
+body{padding-bottom:var(--demoh,74px)}
+
+#demopill{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  padding:11px 18px;
+  background:var(--ink);color:var(--page);
+  font-size:15px;line-height:1.45;
+  border-top:1px solid rgba(0,0,0,.25);
+}
+#demopill b{
+  font-size:15px;font-weight:700;letter-spacing:.01em;
+  padding:3px 10px;border-radius:999px;
+  background:var(--c1);color:#fff;white-space:nowrap;
+}
+#demopill span{flex:1 1 320px;max-width:78ch;opacity:.92}
+#demopill a{
+  color:var(--page);opacity:.85;text-decoration:underline;text-underline-offset:2px;
+  white-space:nowrap;
+}
+#demopill a:hover{opacity:1}
+#demopill button{
+  font:inherit;font-weight:650;
+  padding:6px 14px;border-radius:999px;
+  background:transparent;color:var(--page);
+  border:1px solid rgba(255,255,255,.45);
+  cursor:pointer;white-space:nowrap;
+}
+#demopill button:hover{background:var(--page);color:var(--ink);border-color:var(--page)}
+
+/* dark mode already has a dark page; lift the bar a little so it stays separate */
+:root[data-theme="dark"] #demopill{background:#000;border-top-color:rgba(255,255,255,.14)}
+
+/* the toast sits above the bar instead of under it */
+#toast{bottom:calc(var(--demoh,74px) + 30px)}
+
+/* nothing of the app itself may end up behind the bar: the sidebar ends where
+   the bar starts and scrolls inside that space, and the review screen's
+   proof-file bar sticks just above it */
+@media (min-width:901px){
+  /* the sidebar ends where the bar starts, and scrolls inside that space */
+  .side{height:calc(100vh - var(--demoh,74px));padding-bottom:16px}
+  .pickbar{bottom:calc(var(--demoh,74px) + 12px)}
+}
+
+/* on a narrow screen the app's own Facebook / Requests switch also sits at the
+   bottom centre, so it and the page content move up above the bar */
+@media (max-width:900px){
+  .partswitch{bottom:calc(var(--demoh,64px) + 14px)}
+  .pickbar{bottom:calc(var(--demoh,64px) + 12px)}
+  main{padding-bottom:calc(var(--demoh,64px) + 90px)}
+}
+
+@media (max-width:760px){
+  #demopill{padding:8px 12px;font-size:14px;gap:6px 10px}
+  #demopill span{display:none}          /* the sign-in card already explains the sample data */
+}
+
+@media print{
+  body{padding-bottom:0}
+  #demopill{display:none}
+}
