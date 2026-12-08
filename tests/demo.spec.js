@@ -9,6 +9,13 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 4173;
+
+// Set DEMO_URL to check a deployment instead of the working copy:
+//   DEMO_URL=https://…vercel.app sh tests/run.sh
+const LIVE = (process.env.DEMO_URL || '').replace(/\/+$/, '');
+const ORIGIN = LIVE ? new URL(LIVE).origin : `http://127.0.0.1:${PORT}`;
+// Vercel adds its own toolbar to preview deployments; it is not part of the app.
+const PLATFORM = /^https:\/\/vercel\.live\//;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -18,6 +25,7 @@ const TYPES = {
 let server;
 
 test.beforeAll(async () => {
+  if (LIVE) return;
   server = http.createServer((req, res) => {
     const url = decodeURIComponent(req.url.split('?')[0]);
     const file = path.join(ROOT, url === '/' ? 'index.html' : url);
@@ -40,15 +48,17 @@ async function open(page) {
   page.on('console', m => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
   page.on('pageerror', e => problems.push('pageerror: ' + e.message));
   page.on('request', r => {
-    const h = new URL(r.url()).hostname;
-    if (h !== '127.0.0.1' && h !== 'localhost') problems.push('left the browser: ' + r.url());
+    const url = r.url();
+    if (new URL(url).origin === ORIGIN) return;
+    if (LIVE && PLATFORM.test(url)) return;
+    problems.push('left the page: ' + url);
   });
   page.on('response', r => {
-    if (r.status() >= 400 && r.url().startsWith(`http://127.0.0.1:${PORT}`)) {
+    if (r.status() >= 400 && r.url().startsWith(ORIGIN)) {
       problems.push('http ' + r.status() + ': ' + r.url());
     }
   });
-  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load' });
+  await page.goto(ORIGIN + '/', { waitUntil: 'load' });
 }
 
 async function signIn(page) {
@@ -129,11 +139,14 @@ test('the actions a visitor is likely to press keep working', async ({ page }) =
   await expect(page.locator('main')).toContainText('106/2026/0042');
 
   // the demo bar restarts cleanly
-  await page.locator('#demorestart').click();
-  await page.waitForLoadState('load');
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load' }),
+    page.locator('#demorestart').click()
+  ]);
   await expect(page.locator('form[data-form="login"]')).toBeVisible();
 
-  expect(await page.evaluate(() => window.__demoMiss.length)).toBe(0);
+  const miss = await page.evaluate(() => window.__demoMiss.slice());
+  expect(miss, 'unmapped API calls: ' + miss.join(', ')).toEqual([]);
   expect(problems, 'page problems: ' + problems.join(' | ')).toEqual([]);
 });
 

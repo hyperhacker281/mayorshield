@@ -133,6 +133,12 @@ Run it in Docker, so nothing is installed on the host:
 sh tests/run.sh
 ```
 
+Point the same suite at a deployment instead of the working copy:
+
+```bash
+DEMO_URL=https://mayorshield-demo-git-demo-hypers-projects-e55131ba.vercel.app sh tests/run.sh
+```
+
 The image ships Chromium; the script installs the matching `@playwright/test` into a throwaway directory inside the container and writes screenshots to `test-results/`.
 
 ## Architecture of the product

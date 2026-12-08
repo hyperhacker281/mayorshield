@@ -1865,6 +1865,12 @@
     return {};
   }
 
+  // Everything that is not the app's own API belongs to the page itself — the
+  // deployment platform probes the site, a browser prefetches a picture — so it
+  // goes to the real fetch instead of being counted as a call the demo cannot
+  // answer.
+  var REAL = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
@@ -1873,6 +1879,10 @@
     if (abs.origin !== location.origin) {
       MIS.push(method + ' ' + abs.href);
       return Promise.resolve(J({ detail: 'The demo never calls another server.' }, 400));
+    }
+    if (abs.pathname.indexOf('/api/') !== 0) {
+      if (REAL) return REAL(input, init);
+      return Promise.resolve(J({ detail: 'Bad request' }, 400));
     }
     var path = abs.pathname;
     var ctx = {
