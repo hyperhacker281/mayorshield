@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix demo-app ci",
+  "installCommand": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix demo-app ci",
   "buildCommand": "npm --prefix demo-app run build",
   "outputDirectory": "demo-app/dist",
   "rewrites": [

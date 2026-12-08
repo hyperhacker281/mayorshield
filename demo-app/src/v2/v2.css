@@ -504,7 +504,7 @@ html{scrollbar-gutter:stable}
 .md2 .crest{margin-right:10px}
 @media (max-width:560px){.md2 .topin{gap:4px;padding:8px 12px}.md2 .navs{gap:4px}}
 @media (min-width:1641px){.md2 .topin{max-width:1420px}}
-@media (max-width:1240px){
+@media (max-width:1339px){
 .md2 .topin{flex-wrap:wrap;row-gap:6px}
 .md2 .crest{margin-right:auto}
 .md2 .topin>.sp{display:none}

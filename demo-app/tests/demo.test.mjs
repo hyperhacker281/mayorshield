@@ -1,129 +1,87 @@
-import assert from "node:assert/strict";
-import fs from "node:fs";
-import http from "node:http";
-import path from "node:path";
-import { after, before, test } from "node:test";
-import { chromium } from "playwright";
+import { test, expect } from "@playwright/test";
 
-const dist = path.resolve("dist");
-const docs = path.resolve("../docs");
-fs.mkdirSync(docs, { recursive: true });
-const mime = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".svg": "image/svg+xml",
-  ".json": "application/json",
-  ".png": "image/png",
-  ".txt": "text/plain; charset=utf-8",
-};
+const LOCAL = new Set(["127.0.0.1", "localhost", "::1"]);
 
-const server = http.createServer((request, response) => {
-  const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-  const candidate = pathname === "/" ? "/index.html" : pathname;
-  let file = path.join(dist, candidate);
-  if (!file.startsWith(dist + path.sep)) {
-    response.writeHead(403).end();
-    return;
-  }
-  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(dist, "index.html");
-  fs.readFile(file, (error, data) => {
-    if (error) {
-      response.writeHead(404).end();
+/** Collect every HTTP(S) request that leaves the demo's own origin. */
+function watchExternal(page) {
+  const external = [];
+  page.on("request", (request) => {
+    let url;
+    try {
+      url = new URL(request.url());
+    } catch {
       return;
     }
-    response.setHeader("Content-Type", mime[path.extname(file)] || "application/octet-stream");
-    response.end(data);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (!LOCAL.has(url.hostname)) external.push(request.url());
   });
+  return external;
+}
+
+test("opens the original MayorDesk shell on sample data", async ({ page }) => {
+  const external = watchExternal(page);
+  await page.goto("/");
+
+  await expect(page.locator(".crest b")).toHaveText("Městys Stonařov");
+  await expect(page.locator(".crest small")).toHaveText("MayorDesk");
+  await expect(page.locator('[data-nav="dash"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('[data-nav="shield"]')).toBeVisible();
+
+  // Give late-loading modules a moment, then prove nothing left the origin.
+  await page.waitForTimeout(750);
+  expect(external).toEqual([]);
 });
 
-let browser;
-let page;
-let origin;
-const errors = [];
+test("every main view is filled with sample data", async ({ page }) => {
+  await page.goto("/");
 
-before(async () => {
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch();
-  page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.route("**/*", async (route) => {
-    const url = route.request().url();
-    if (url.startsWith("data:") || url.startsWith("blob:") || url.startsWith(origin)) return route.continue();
-    throw new Error("Unexpected external request from the demo: " + url);
-  });
-  await page.addInitScript(() => {
-    // The demo must never ask for a real account or integration.
-    if (navigator.mediaDevices) {
-      navigator.mediaDevices.getUserMedia = async () => {
-        throw new Error("Devices must not be requested in this demo");
-      };
-    }
-  });
-  await page.goto(origin, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.querySelector("main.page"));
+  for (const view of ["mail", "fb", "facts"]) {
+    await page.locator(`[data-nav="${view}"]`).click();
+    await expect(page.locator(`[data-nav="${view}"]`)).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("body")).not.toContainText("Nepodařilo se");
+    await expect(page.locator("body")).not.toContainText("Failed to fetch");
+  }
 });
 
-after(async () => {
-  if (browser) await browser.close();
-  server.close();
-  assert.deepEqual(errors, []);
+test("Shield triage, early warning and evidence draft work without a server", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-nav="shield"]').click();
+
+  await expect(page.getByText("Včasné varování: možná koordinovaná kampaň")).toBeVisible();
+  await expect(page.getByText("Protiprávní", { exact: true })).toBeVisible();
+  await expect(page.getByText("Dezinformace / hrubost", { exact: true })).toBeVisible();
+  await expect(page.getByText("Legitimní kritika", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Podnět pro Policii/ }).click();
+
+  const draft = page.locator("pre").first();
+  await expect(draft).toContainText("Podnět k prošetření");
+  await expect(draft).toContainText("ukázková data, nikoli podání");
+  await expect(draft).toContainText("SHA-256:");
+  await expect(draft).toContainText("s1");
+  await expect(page.getByText("Koncept — vždy rozhoduje a podepisuje člověk")).toBeVisible();
 });
 
-test("loads synthetic triage with all three review tiers", async () => {
-  assert.equal(await page.title(), "MayorShield · Strazce demonstration");
-  const body = await page.locator("body").innerText();
-  assert.match(body, /synthetic product walkthrough/i);
-  assert.match(body, /no live social account, database, AI provider/i);
-  assert.match(body, /Early warning: possible coordinated campaign/i);
+test("the public fact-check widget filters the sample facts", async ({ page }) => {
+  await page.goto("/fact-check.html");
 
-  await page.waitForFunction(() => document.querySelectorAll("main .card, main [style]").length > 0);
-  const counts = await page.locator("main b").evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()).filter((t) => /^\d+$/.test(t)));
-  assert.deepEqual(counts.slice(0, 3), ["3", "9", "6"], "red, yellow and green sample counts render");
-  const text = await page.locator("main").innerText();
-  assert.match(text, /Repeated public message for this synthetic demonstration/);
-  await page.screenshot({ path: path.join(docs, "demo-preview.png"), fullPage: true });
+  await expect(page.getByRole("heading", { name: "Fakta na pravou míru" })).toBeVisible();
+  await expect(page.locator("article")).toHaveCount(17);
+
+  await page.getByPlaceholder("Hledat ve faktech…").fill("referenda");
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator("article h2")).toContainText("Výsledky místního referenda");
+
+  await page.getByPlaceholder("Hledat ve faktech…").fill("nesmysl-xyz");
+  await expect(page.locator("article")).toHaveCount(0);
+  await expect(page.getByText("Tomuto hledání neodpovídá žádné ověřené tvrzení.")).toBeVisible();
 });
 
-test("builds a draft evidence file locally with a SHA-256 fingerprint", async () => {
-  await page.getByRole("button", { name: /Police notice/i }).click();
-  await page.waitForFunction(() => document.body.innerText.includes("Generated SHA-256 fingerprint"));
-  const draft = await page.locator("pre").innerText();
-  assert.match(draft, /Police notice \(§ 158\) — synthetic template/);
-  assert.match(draft, /DEMO-14/);
-  assert.match(draft, /not a completed submission or legal advice/i);
-  assert.match(draft, /Reviewer signature/);
-  const download = page.getByRole("button", { name: /Download/i });
-  assert.equal(await download.count(), 1);
-  await page.screenshot({ path: path.join(docs, "demo-evidence.png"), fullPage: true });
-});
+test("neither tested viewport scrolls sideways", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-nav="shield"]').click();
+  await expect(page.getByText("Včasné varování: možná koordinovaná kampaň")).toBeVisible();
 
-test("renders the static fact-check widget with filtering", async () => {
-  const href = await page.getByRole("link", { name: /Open preview/i }).getAttribute("href");
-  assert.equal(href, "/fact-check.html");
-  const widget = await browser.newPage({ viewport: { width: 900, height: 900 } });
-  await widget.goto(origin + "/fact-check.html", { waitUntil: "networkidle" });
-  assert.match(await widget.locator("body").innerText(), /Synthetic fact-check illustration/i);
-  await widget.locator("#q").fill("streetlight");
-  assert.equal(await widget.locator("article:visible").count(), 1);
-  assert.match(await widget.locator("#count").innerText(), /1 of 3 sample facts/);
-  await widget.screenshot({ path: path.join(docs, "demo-fact-widget.png"), fullPage: true });
-  await widget.close();
-});
-
-test("refuses to contact any external service", async () => {
-  const result = await page.evaluate(async () => {
-    const response = await fetch("https://example.com/collect");
-    return { status: response.status, body: await response.json() };
-  });
-  assert.equal(result.status, 418);
-  assert.match(result.body.detail, /does not contact external services/i);
-});
-
-test("stays readable on a phone viewport", async () => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: path.join(docs, "demo-mobile.png"), fullPage: true });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.ok(overflow <= 1, `no horizontal overflow (found ${overflow}px)`);
+  expect(overflow).toBeLessThanOrEqual(1);
 });

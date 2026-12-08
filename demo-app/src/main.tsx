@@ -1,13 +1,13 @@
-// Install the synthetic API adapter before React mounts so the UI never
-// reaches a real network service.
-import "./demo-api";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import "./styles.css";
+import { I18nProvider } from "./i18n";
+import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <I18nProvider>
+      <App />
+    </I18nProvider>
   </StrictMode>,
 );

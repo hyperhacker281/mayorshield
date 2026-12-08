@@ -1,28 +1,32 @@
 {
-  "name": "mayorshield-strazce-demo",
+  "name": "mayorshield-mayordesk-demo",
   "private": true,
   "version": "1.0.0",
+  "description": "MayorDesk, the municipal workflow interface of MayorShield, running entirely on sample data.",
   "type": "module",
-  "description": "Synthetic browser demonstration of the Strazce portion of MayorShield.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node tests/demo.test.mjs"
-  },
-  "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "5.2.0",
-    "playwright": "1.65.2",
-    "typescript": "5.9.3",
-    "vite": "7.3.8"
+    "test": "playwright test"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
   }
 }

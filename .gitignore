@@ -11,3 +11,8 @@ __pycache__/
 !.env.example
 *.local
 .DS_Store
+
+# demo build and test artifacts
+test-results/
+playwright-report/
+*.tsbuildinfo
